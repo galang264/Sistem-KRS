@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin | UCN Academic</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        :root {
+            --navy: #101D35;
+            --blue: #2856A3;
+            --gold: #C6A15B;
+            --background: #F4F6FA;
+            --white: #FFFFFF;
+            --text: #263247;
+            --muted: #758196;
+            --border: #E2E7EF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            background: var(--navy);
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        /* BRAND UCN */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 11px;
+            flex-shrink: 0;
+        }
+
+        .brand h2 {
+            font-size: 16px;
+            letter-spacing: .5px;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .brand p {
+            color: #C1CAD8;
+            font-size: 9px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            color: var(--gold);
+            font-size: 11px;
+            margin: 22px 12px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu button {
+            display: block;
+            width: 100%;
+            color: #D8E0EC;
+            background: transparent;
+            border: none;
+            text-align: left;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .menu button:hover,
+        .menu button.active {
+            background: var(--blue);
+            color: white;
+            border-left: 3px solid var(--gold);
+        }
+
+        .logout {
+            margin-top: 35px;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #B83B45;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #922D36;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .admin-profile {
+            background: white;
+            padding: 13px 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000008;
+            white-space: nowrap;
+            color: var(--navy);
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(120deg, var(--navy), var(--blue));
+            padding: 28px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 8px 22px rgba(16,29,53,.12);
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: #E1E8F3;
+            line-height: 1.6;
+        }
+
+        /* STATISTICS */
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 18px;
+            color: var(--navy);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px #00000008;
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16,29,53,.08);
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: var(--blue);
+        }
+
+        /* CONTENT CARD */
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px #00000008;
+            margin-bottom: 25px;
+        }
+
+        .content-heading {
+            margin-bottom: 20px;
+        }
+
+        .content-heading h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .content-heading p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .table-toolbar input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .table-toolbar input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(40,86,163,.1);
+        }
+
+        /* BUTTONS */
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 19px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+        }
+
+        .btn-secondary {
+            background: #E8ECF3;
+            color: var(--navy);
+            border: none;
+            padding: 12px 19px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .btn-warning {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #C74747;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead {
+            background: var(--navy);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #EDF0F5;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        tbody tr:hover {
+            background: #F0F3F9;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+        }
+
+        /* FORMS */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(40,86,163,.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        /* QUICK MENU */
+
+        .quick-menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .quick-menu button {
+            background: #F4F6FA;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            color: var(--navy);
+            text-align: left;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .quick-menu button:hover {
+            background: #E8EEF9;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .quick-menu span {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+                /* KRS */
+
+        #page-krs {
+            width: 100%;
+            animation: fadeInKRS .3s ease;
+        }
+
+        #page-krs .welcome-banner {
+            background: linear-gradient(120deg, var(--navy), var(--blue));
+            color: white;
+            padding: 28px 32px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(16,29,53,.12);
+        }
+
+        #page-krs .welcome-banner h2 {
+            margin-bottom: 8px;
+            font-size: 25px;
+            color: white;
+        }
+
+        #page-krs .welcome-banner p {
+            color: #E1E8F3;
+            font-size: 14px;
+        }
+
+        #page-krs .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(16,29,53,.05);
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        #page-krs .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        #page-krs .table-header h3 {
+            font-size: 19px;
+            color: var(--navy);
+        }
+
+        #searchKRS {
+            width: 280px;
+            max-width: 100%;
+            padding: 11px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+        }
+
+        #searchKRS:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(40,86,163,.12);
+        }
+
+        #page-krs table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        #page-krs table th {
+            padding: 15px 13px;
+            background: var(--navy);
+            color: white;
+            white-space: nowrap;
+        }
+
+        #page-krs table td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #EDF0F4;
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        #page-krs table tbody tr:hover {
+            background: #F4F6FA;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeInKRS {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 8px;
+            }
+
+            .brand h2,
+            .brand p,
+            .menu-title,
+            .menu-text {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .menu button {
+                text-align: center;
+                font-size: 20px;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats,
+            .quick-menu,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-toolbar {
+                flex-direction: column;
+            }
+
+            .table-toolbar button {
+                width: 100%;
+            }
+
+            #page-krs .content-card {
+                padding: 16px;
+            }
+
+            #page-krs .table-header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            #searchKRS {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img
+                src="/images/logo-ucn.png"
+                alt="Logo UCN"
+                class="brand-icon"
+            >
+
+            <div class="brand-text">
+                <h2>UCN ACADEMIC</h2>
+                <p>UNIVERSITAS CAKRAWALA<br>NUSANTARA</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU UTAMA</div>
+
+        <nav class="menu">
+
+            <button type="button" class="active" data-page="dashboard">
+                📊 <span class="menu-text">Dashboard</span>
+            </button>
+
+            <button type="button" data-page="mahasiswa">
+                🎓 <span class="menu-text">Data Mahasiswa</span>
+            </button>
+
+            <button type="button" data-page="dosen">
+                👨‍🏫 <span class="menu-text">Data Dosen</span>
+            </button>
+
+            <button type="button" data-page="matakuliah">
+                📚 <span class="menu-text">Mata Kuliah</span>
+            </button>
+
+            <button type="button" data-page="krs">
+                📝 <span class="menu-text">Data KRS</span>
+            </button>
+
+        </nav>
+
+        <div class="menu-title">LAINNYA</div>
+
+        <nav class="menu">
+            <button type="button" data-page="pengaturan">
+                ⚙️ <span class="menu-text">Pengaturan</span>
+            </button>
+        </nav>
+
+        <button class="logout" id="btnLogout">
+            Keluar
+        </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageDescription">
+                    Ringkasan informasi akademik UCN
+                </p>
+            </div>
+
+            <div class="admin-profile">
+                👤 Administrator
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page-content">
+
+            <section class="welcome">
+                <h2>Selamat Datang, Administrator! 👋</h2>
+                <p>
+                    Kelola informasi akademik mahasiswa, dosen,
+                    mata kuliah, dan KRS Universitas Cakrawala Nusantara
+                    melalui satu dashboard.
+                </p>
+            </section>
+
+            <h2 class="section-title">Statistik Akademik</h2>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <p>Total Mahasiswa</p>
+                    <h3 id="totalMahasiswa">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🏫</div>
+                    <p>Total Dosen</p>
+                    <h3 id="totalDosen">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <p>Total Mata Kuliah</p>
+                    <h3 id="totalMatkul">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <p>Total KRS</p>
+                    <h3 id="totalKRS">-</h3>
+                </div>
+
+            </section>
+
+            <section class="content-card">
+
+                <div class="content-heading">
+                    <h2>Akses Cepat</h2>
+                    <p>Pilih menu untuk mengelola data akademik.</p>
+                </div>
+
+                <div class="quick-menu">
+
+                    <button type="button" data-page="mahasiswa">
+                        <span>🎓</span>
+                        Kelola Mahasiswa
+                    </button>
+
+                    <button type="button" data-page="dosen">
+                        <span>👨‍🏫</span>
+                        Kelola Dosen
+                    </button>
+
+                    <button type="button" data-page="matakuliah">
+                        <span>📚</span>
+                        Kelola Mata Kuliah
+                    </button>
+
+                    <button type="button" data-page="krs">
+                        <span>📝</span>
+                        Kelola KRS
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- DATA MAHASISWA -->
+        <section id="page-mahasiswa" class="page-content" hidden>
+
+            <section class="welcome">
+                <h2>Manajemen Data Mahasiswa 🎓</h2>
+                <p>
+                    Tambahkan, cari, edit, dan kelola informasi
+                    mahasiswa Universitas Cakrawala Nusantara.
+                </p>
+            </section>
+
+            <section class="stat-card">
+                <p>👨‍🎓 Total Mahasiswa Terdaftar</p>
+                <h3 id="totalMahasiswaHalaman">-</h3>
+            </section>
+
+            <section class="content-card" id="formMahasiswaContainer" hidden>
+
+                <div class="content-heading">
+                    <h2 id="formTitleMahasiswa">Tambah Mahasiswa Baru</h2>
+                    <p>Lengkapi informasi mahasiswa di bawah ini.</p>
+                </div>
+
+                <form id="formMahasiswa">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="inputNim">NIM</label>
+                            <input
+                                type="text"
+                                id="inputNim"
+                                placeholder="Masukkan NIM"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputNama">Nama Mahasiswa</label>
+                            <input
+                                type="text"
+                                id="inputNama"
+                                placeholder="Masukkan nama lengkap"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputProdi">Program Studi</label>
+                            <input
+                                type="text"
+                                id="inputProdi"
+                                value="Sistem Informasi"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputAngkatan">Angkatan</label>
+                            <input
+                                type="number"
+                                id="inputAngkatan"
+                                value="2026"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputSemester">Semester</label>
+                            <select id="inputSemester" required>
+                                <option value="">Pilih Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                                <option value="9">Semester 9</option>
+                                <option value="10">Semester 10</option>
+                                <option value="11">Semester 11</option>
+                                <option value="12">Semester 12</option>
+                                <option value="13">Semester 13</option>
+                                <option value="14">Semester 14</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputDosenPA">
+                                Dosen Pembimbing Akademik (PA)
+                            </label>
+
+                            <select id="inputDosenPA" required>
+                                <option value="">Pilih Dosen PA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="emailGroup">
+                            <label for="inputEmail">Email Mahasiswa</label>
+                            <input
+                                type="email"
+                                id="inputEmail"
+                                placeholder="email@contoh.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group" id="passwordGroup">
+                            <label for="inputPassword">Password</label>
+                            <input
+                                type="password"
+                                id="inputPassword"
+                                placeholder="Minimal 8 karakter"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="btnSimpanMahasiswa"
+                            class="btn-primary"
+                        >
+                            Simpan Mahasiswa
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btnBatalMahasiswa"
+                            class="btn-secondary"
+                        >
+                            Batal
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+                        <section class="content-card">
+
+                <div class="content-heading">
+                    <h2>Daftar Mahasiswa</h2>
+                    <p>Informasi mahasiswa yang terdaftar dalam sistem.</p>
+                </div>
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="text"
+                        id="searchMahasiswa"
+                        placeholder="Cari berdasarkan NIM atau nama mahasiswa..."
+                    >
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="btnTambahMahasiswa"
+                    >
+                        + Tambah Mahasiswa
+                    </button>
+
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>Program Studi</th>
+                                <th>Angkatan</th>
+                                <th>Semester</th>
+                                <th>Dosen PA</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="mahasiswaTable">
+                            <tr>
+                                <td colspan="8" class="empty-message">
+                                    Memuat data mahasiswa...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- DATA DOSEN -->
+        <section id="page-dosen" class="page-content" hidden>
+
+            <section class="welcome">
+                <h2>Manajemen Data Dosen 👨‍🏫</h2>
+                <p>
+                    Tambahkan, cari, edit, dan kelola informasi
+                    dosen Universitas Cakrawala Nusantara.
+                </p>
+            </section>
+
+            <section class="content-card" id="formDosenContainer" hidden>
+
+                <div class="content-heading">
+                    <h2 id="formTitleDosen">Tambah Dosen</h2>
+                    <p>Lengkapi informasi dosen di bawah ini.</p>
+                </div>
+
+                <form id="formDosen">
+
+                    <input type="hidden" id="dosenId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="inputNidn">NIDN</label>
+                            <input
+                                type="text"
+                                id="inputNidn"
+                                placeholder="Masukkan NIDN"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputNamaDosen">Nama Dosen</label>
+                            <input
+                                type="text"
+                                id="inputNamaDosen"
+                                placeholder="Masukkan nama dosen"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputEmailDosen">Email</label>
+                            <input
+                                type="email"
+                                id="inputEmailDosen"
+                                placeholder="email@kampus.ac.id"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group" id="passwordDosenGroup">
+                            <label for="inputPasswordDosen">
+                                Password Akun Dosen
+                            </label>
+                            <input
+                                type="password"
+                                id="inputPasswordDosen"
+                                placeholder="Minimal 8 karakter"
+                                minlength="8"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="btnSimpanDosen"
+                        >
+                            Simpan
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="btnBatalDosen"
+                        >
+                            Batal
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="content-card">
+
+                <div class="content-heading">
+                    <h2>Daftar Dosen</h2>
+                    <p>Informasi dosen yang terdaftar dalam sistem.</p>
+                </div>
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="text"
+                        id="searchDosen"
+                        placeholder="Cari NIDN atau nama dosen..."
+                    >
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="btnTambahDosen"
+                    >
+                        + Tambah Dosen
+                    </button>
+
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIDN</th>
+                                <th>Nama Dosen</th>
+                                <th>Email</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dosenTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Memuat data dosen...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- DATA MATA KULIAH -->
+        <section id="page-matakuliah" class="page-content" hidden>
+
+            <section class="welcome">
+                <h2>Manajemen Data Mata Kuliah 📚</h2>
+                <p>
+                    Tambahkan, cari, edit, dan kelola informasi
+                    mata kuliah Program Studi Sistem Informasi.
+                </p>
+            </section>
+
+            <!-- FORM TAMBAH DAN EDIT MATA KULIAH -->
+            <section
+                class="content-card"
+                id="formMatkulContainer"
+                hidden
+            >
+
+                <div class="content-heading">
+                    <h2 id="formTitleMatkul">Tambah Mata Kuliah</h2>
+                    <p>Lengkapi informasi mata kuliah di bawah ini.</p>
+                </div>
+
+                <form id="formMatkul">
+
+                    <input type="hidden" id="matkulId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="inputKodeMK">Kode Mata Kuliah</label>
+                            <input
+                                type="text"
+                                id="inputKodeMK"
+                                placeholder="Contoh: SI101"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputNamaMK">Nama Mata Kuliah</label>
+                            <input
+                                type="text"
+                                id="inputNamaMK"
+                                placeholder="Masukkan nama mata kuliah"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputSKS">Jumlah SKS</label>
+                            <input
+                                type="number"
+                                id="inputSKS"
+                                min="1"
+                                max="6"
+                                placeholder="Contoh: 3"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputSemesterMK">Semester</label>
+                            <select id="inputSemesterMK" required>
+                                <option value="">Pilih Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputDosenMK">Dosen Pengampu</label>
+                            <select id="inputDosenMK">
+                                <option value="">Belum ditentukan</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="btnSimpanMatkul"
+                        >
+                            Simpan
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="btnBatalMatkul"
+                        >
+                            Batal
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- DAFTAR MATA KULIAH PER SEMESTER -->
+            <section class="content-card">
+
+                <div class="content-heading">
+                    <h2>Daftar Mata Kuliah</h2>
+                    <p>
+                        Data mata kuliah dikelompokkan berdasarkan semester.
+                    </p>
+                </div>
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="text"
+                        id="searchMatkul"
+                        placeholder="Cari kode atau nama mata kuliah..."
+                    >
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="btnTambahMatkul"
+                        style="white-space: nowrap;"
+                    >
+                        + Tambah Mata Kuliah
+                    </button>
+
+                </div>
+
+                <!-- TABEL SEMESTER DIBUAT OTOMATIS OLEH JAVASCRIPT -->
+                <div id="matkulSemesterContainer">
+                    <p class="empty-message">
+                        Memuat data mata kuliah...
+                    </p>
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- DATA KRS -->
+        <section id="page-krs" class="page-content" hidden>
+
+            <div class="welcome-banner">
+                <h2>Data KRS</h2>
+                <p>
+                    Kelola dan lihat data Kartu Rencana Studi mahasiswa.
+                </p>
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-header">
+                    <h3>Daftar KRS Mahasiswa</h3>
+
+                    <input
+                        type="text"
+                        id="searchKRS"
+                        placeholder="Cari nama atau NIM mahasiswa..."
+                    >
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>Program Studi</th>
+                                <th>Semester Akademik</th>
+                                <th>Mata Kuliah</th>
+                                <th>Total SKS</th>
+                                <th>Status</th>
+                                <th>Tanggal Pengisian</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="krsTable">
+                            <tr>
+                                <td colspan="9" class="empty-message">
+                                    Memuat data KRS...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT DASHBOARD ADMIN -->
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

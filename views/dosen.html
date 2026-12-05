@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Dosen | Sistem KRS</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #102a43;
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            background: #3182ce;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .brand h2 {
+            font-size: 17px;
+        }
+
+        .brand p {
+            color: #a8bfd5;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .menu-title {
+            color: #91a9bf;
+            font-size: 11px;
+            margin: 20px 12px 10px;
+            text-transform: uppercase;
+        }
+
+        .menu a {
+            display: block;
+            color: #d8e4ef;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #24558a;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 35px;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #c53030;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #9b2c2c;
+        }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .admin-profile {
+            background: white;
+            padding: 13px 18px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000008;
+        }
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px #00000008;
+            margin-bottom: 25px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .content-header h2 {
+            font-size: 19px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1dce8;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5eaf0;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f5fa;
+            color: #334155;
+        }
+
+        .form-dosen {
+            display: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1dce8;
+            border-radius: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 900px) {
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 8px;
+            }
+
+            .brand h2,
+            .brand p,
+            .menu-title,
+            .menu a .menu-text {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .menu a {
+                text-align: center;
+                font-size: 20px;
+            }
+
+            .main {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .content-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>SISTEM KRS</h2>
+                <p>UNIVERSITAS JENDERAL<br>ACHMAD YANI</p>
+            </div>
+        </div>
+
+        <div class="menu-title">Menu Utama</div>
+
+        <nav class="menu">
+            <a href="/dashboard/admin">
+                📊 <span class="menu-text">Dashboard</span>
+            </a>
+
+            <a href="/dashboard/mahasiswa">
+                👨‍🎓 <span class="menu-text">Data Mahasiswa</span>
+            </a>
+
+            <a href="/dashboard/admin/dosen" class="active">
+                👨‍🏫 <span class="menu-text">Data Dosen</span>
+            </a>
+
+            <a href="#" onclick="menuBelumTersedia(event)">
+                📚 <span class="menu-text">Mata Kuliah</span>
+            </a>
+
+            <a href="#" onclick="menuBelumTersedia(event)">
+                📝 <span class="menu-text">Data KRS</span>
+            </a>
+        </nav>
+
+        <div class="menu-title">Lainnya</div>
+
+        <nav class="menu">
+            <a href="#" onclick="menuBelumTersedia(event)">
+                ⚙️ <span class="menu-text">Pengaturan</span>
+            </a>
+        </nav>
+
+        <button class="logout" onclick="logout()">
+            Keluar
+        </button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Data Dosen</h1>
+                <p>Kelola informasi dosen Sistem KRS</p>
+            </div>
+
+            <div class="admin-profile">
+                👤 Administrator
+            </div>
+        </header>
+
+        <section class="content-card">
+
+            <div class="content-header">
+                <h2>Daftar Dosen</h2>
+
+                <button class="btn-primary" id="btnTambah">
+                    + Tambah Dosen
+                </button>
+            </div>
+
+            <input
+                type="text"
+                id="searchDosen"
+                class="search-box"
+                placeholder="Cari NIDN atau nama dosen..."
+            >
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIDN</th>
+                            <th>Nama Dosen</th>
+                            <th>Email</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dosenTable">
+                        <tr>
+                            <td colspan="5" style="text-align:center">
+                                Memuat data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="content-card form-dosen" id="formDosenContainer">
+
+            <h2 id="formTitle">Tambah Dosen</h2>
+
+            <form id="formDosen">
+
+                <input type="hidden" id="dosenId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>NIDN</label>
+                        <input type="text" id="inputNidn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Dosen</label>
+                        <input type="text" id="inputNamaDosen" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="inputEmailDosen" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        Simpan
+                    </button>
+
+                    <button type="button" class="btn-secondary" id="btnBatal">
+                        Batal
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    async function logout() {
+        const yakin = confirm('Apakah kamu yakin ingin keluar?');
+
+        if (!yakin) return;
+
+        await fetch('/api/auth/logout', {
+            method: 'POST'
+        });
+
+        window.location.href = '/';
+    }
+
+    function menuBelumTersedia(event) {
+        event.preventDefault();
+        alert('Fitur ini akan dibuat pada tahap berikutnya.');
+    }
+</script>
+
+<script src="/js/dosen.js"></script>
+
+</body>
+</html>

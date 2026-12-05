@@ -1,0 +1,1337 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Mahasiswa | UCN Academic</title>
+
+<style>
+:root {
+    --navy: #101D35;
+    --blue: #2856A3;
+    --gold: #C6A15B;
+    --background: #F4F6FA;
+    --white: #FFFFFF;
+    --text: #263247;
+    --muted: #758196;
+    --border: #E2E7EF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: white;
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.brand-icon {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    object-fit: contain;
+}
+
+.brand-text h2 {
+    font-size: 17px;
+    margin-bottom: 7px;
+    white-space: nowrap;
+}
+
+.brand-text p {
+    color: #C1CAD8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.menu-label {
+    color: var(--gold);
+    font-size: 12px;
+    margin: 28px 14px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 15px 17px;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 10px;
+    color: #D8E0EC;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: var(--blue);
+    color: white;
+    border-left: 3px solid var(--gold);
+}
+
+.sidebar .logout {
+    margin-top: 38px;
+    background: #B83B45;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* MAIN */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    padding: 35px 40px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    color: var(--navy);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.profile {
+    background: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-weight: bold;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(120deg, var(--navy), var(--blue));
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 5px 18px rgba(16,29,53,.10);
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+    color: white;
+    font-size: 23px;
+}
+
+.welcome p {
+    color: #E0E8F3;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* CARD AND STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.content-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: var(--blue);
+    font-size: 28px;
+}
+
+.content-card h3 {
+    color: var(--navy);
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+/* INFORMASI AKADEMIK */
+
+.info-akademik {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+}
+
+.info-item {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+}
+
+.info-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.info-item strong {
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+/* FORM */
+
+.form-control {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 9px 0 18px;
+    background: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: var(--blue);
+}
+
+.btn-primary {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--navy);
+}
+
+.btn-primary:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+tbody tr:hover td {
+    background: #F4F6FA;
+}
+
+/* MATA KULIAH */
+
+.matkul-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    cursor: pointer;
+}
+
+.matkul-item:hover {
+    border-color: var(--gold);
+}
+
+.matkul-item p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.matkul-item input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+}
+
+.matkul-item.sudah-diambil {
+    background: #F0F8F2;
+    border-color: #B7DCC0;
+    cursor: not-allowed;
+}
+
+.matkul-item.sudah-diambil input {
+    cursor: not-allowed;
+}
+
+.label-sudah-diambil {
+    color: #278345;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.label-sks {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.label-sks.melebihi {
+    color: #C0392B;
+    font-weight: bold;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #FFF3CD;
+    color: #856404;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.disetujui {
+    background: #DDF3E4;
+    color: #24743D;
+}
+
+.status.ditolak {
+    background: #FCE0E0;
+    color: #A52A2A;
+}
+
+.status.diajukan {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+@media(max-width: 1000px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .brand-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .brand-text,
+    .menu-label {
+        display: none;
+    }
+
+    .sidebar button {
+        text-align: center;
+        font-size: 20px;
+        padding: 14px 5px;
+    }
+
+    .sidebar .logout {
+        font-size: 12px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .stats,
+    .info-akademik {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img
+                src="/images/logo-ucn.png"
+                alt="Logo UCN"
+                class="brand-icon"
+            >
+
+            <div class="brand-text">
+                <h2>UCN ACADEMIC</h2>
+                <p>UNIVERSITAS CAKRAWALA<br>NUSANTARA</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <button class="active" data-page="dashboard">
+            📊 Dashboard
+        </button>
+
+        <button data-page="pengisian">
+            📝 Pengisian KRS
+        </button>
+
+        <button data-page="jadwal">
+            📅 Jadwal Kuliah
+        </button>
+
+        <button data-page="riwayat">
+            📚 Riwayat KRS
+        </button>
+
+        <button class="logout" id="btnLogout">
+            Keluar
+        </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard Mahasiswa</h1>
+                <p id="pageDescription">Informasi akademik mahasiswa.</p>
+            </div>
+
+            <div class="profile" id="profileMahasiswa">
+                👤 Mahasiswa
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page-content">
+
+            <div class="welcome">
+                <h2>Selamat Datang di UCN Academic! 👋</h2>
+                <p>
+                    Kelola rencana studi, pilih mata kuliah,
+                    dan pantau informasi akademik kamu melalui sistem ini.
+                </p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total Mata Kuliah Disetujui</p>
+                    <h2 id="statMK">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total SKS Disetujui</p>
+                    <h2 id="statSKS">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Status KRS Terakhir</p>
+                    <h2 id="statStatus">Belum Ada</h2>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h3>Informasi Akademik</h3>
+                <div class="info-akademik" id="informasiAkademik">
+                    <p>Memuat informasi mahasiswa...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PENGISIAN KRS -->
+        <section id="page-pengisian" class="page-content" hidden>
+
+            <div class="welcome">
+                <h2>Pengisian Kartu Rencana Studi</h2>
+                <p>
+                    Pilih mata kuliah sesuai semester akademik.
+                    Maksimal pengambilan adalah 24 SKS.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Semester Akademik</h3>
+
+                <select id="semesterAkademik" class="form-control">
+                    <option value="2026/2027 Ganjil">2026/2027 Ganjil</option>
+                    <option value="2026/2027 Genap">2026/2027 Genap</option>
+                </select>
+            </div>
+
+            <div class="content-card">
+                <h3>Daftar Mata Kuliah</h3>
+                <p>Pilih mata kuliah yang ingin kamu ambil.</p>
+
+                <div id="daftarMataKuliah" style="margin-top:20px">
+                    Memuat mata kuliah...
+                </div>
+
+                <p id="informasiSKS" class="label-sks">
+                    Total SKS dipilih: 0 / 24 SKS
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Ringkasan KRS</h3>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <p>Mata Kuliah Dipilih</p>
+                        <h2 id="jumlahMK">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total SKS</p>
+                        <h2 id="totalSKS">0</h2>
+                    </div>
+
+                </div>
+
+                <button class="btn-primary" id="btnSimpanKRS">
+                    Ajukan KRS
+                </button>
+            </div>
+
+        </section>
+
+        <!-- JADWAL KULIAH -->
+        <section id="page-jadwal" class="page-content" hidden>
+
+            <div class="welcome">
+                <h2>Jadwal Kuliah</h2>
+                <p>
+                    Jadwal hanya ditampilkan setelah KRS disetujui
+                    oleh Dosen Pembimbing Akademik.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Mata Kuliah yang Telah Disetujui</h3>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode MK</th>
+                                <th>Nama Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Semester</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="jadwalTable">
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    Memuat jadwal kuliah...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIWAYAT KRS -->
+        <section id="page-riwayat" class="page-content" hidden>
+
+            <div class="welcome">
+                <h2>Riwayat KRS</h2>
+                <p>Riwayat pengisian dan persetujuan KRS mahasiswa.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Riwayat Pengisian KRS</h3>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Semester Akademik</th>
+                                <th>Tanggal Pengisian</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="riwayatTable">
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    Memuat riwayat KRS...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+let daftarMatkul = [];
+let matkulDipilih = [];
+let matkulSudahDiambil = [];
+let matkulTersimpan = [];
+let daftarRiwayat = [];
+let dataMahasiswa = null;
+
+const BATAS_SKS = 24;
+
+const judulHalaman = {
+    dashboard: 'Dashboard Mahasiswa',
+    pengisian: 'Pengisian KRS',
+    jadwal: 'Jadwal Kuliah',
+    riwayat: 'Riwayat KRS'
+};
+
+const deskripsiHalaman = {
+    dashboard: 'Informasi akademik mahasiswa.',
+    pengisian: 'Pilih mata kuliah maksimal 24 SKS.',
+    jadwal: 'Mata kuliah dari KRS yang sudah disetujui.',
+    riwayat: 'Riwayat pengisian KRS mahasiswa.'
+};
+
+// ===================================
+// NAVIGASI
+// ===================================
+
+document.querySelectorAll('[data-page]').forEach(tombol => {
+    tombol.addEventListener('click', () => {
+        pindahHalaman(tombol.dataset.page);
+    });
+});
+
+function pindahHalaman(nama) {
+    document.querySelectorAll('.page-content').forEach(halaman => {
+        halaman.hidden = true;
+    });
+
+    document.getElementById('page-' + nama).hidden = false;
+
+    document.querySelectorAll('[data-page]').forEach(tombol => {
+        tombol.classList.toggle(
+            'active',
+            tombol.dataset.page === nama
+        );
+    });
+
+    document.getElementById('pageTitle').textContent =
+        judulHalaman[nama];
+
+    document.getElementById('pageDescription').textContent =
+        deskripsiHalaman[nama];
+
+    if (nama === 'dashboard') {
+        loadDashboardMahasiswa();
+    }
+
+    if (nama === 'pengisian') {
+        loadMataKuliah();
+    }
+
+    if (nama === 'jadwal') {
+        tampilkanJadwal();
+    }
+
+    if (nama === 'riwayat') {
+        loadRiwayat();
+    }
+}
+
+// ===================================
+// HELPER ESCAPE HTML
+// ===================================
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, karakter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[karakter]);
+}
+
+// ===================================
+// DASHBOARD MAHASISWA
+// ===================================
+
+async function loadDashboardMahasiswa() {
+    const info = document.getElementById('informasiAkademik');
+
+    try {
+        const response = await fetch('/api/krs/dashboard');
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Gagal mengambil dashboard.'
+            );
+        }
+
+        const {
+            mahasiswa,
+            ringkasan
+        } = result.data;
+
+        dataMahasiswa = mahasiswa;
+
+        document.getElementById('profileMahasiswa').textContent =
+            '👤 ' + (mahasiswa.nama_mahasiswa || 'Mahasiswa');
+
+        // Ringkasan hanya menghitung KRS yang disetujui
+        await loadRiwayatData();
+
+        const krsDisetujui = daftarRiwayat.filter(
+            krs => krs.status === 'disetujui'
+        );
+
+        const semuaDetail = krsDisetujui.flatMap(
+            krs => krs.detail_krs || []
+        );
+
+        const jumlahMK = new Set(
+            semuaDetail
+                .map(d => d.mata_kuliah?.id)
+                .filter(Boolean)
+                .map(String)
+        ).size;
+
+        const totalSKS = semuaDetail.reduce(
+            (total, detail) =>
+                total + Number(detail.mata_kuliah?.sks || 0),
+            0
+        );
+
+        document.getElementById('statMK').textContent = jumlahMK;
+        document.getElementById('statSKS').textContent = totalSKS;
+
+        const status = ringkasan.status_krs || 'Belum Ada';
+
+        document.getElementById('statStatus').textContent =
+            status === 'draft' ? 'Draft' :
+            status === 'diajukan' ? 'Menunggu Persetujuan' :
+            status === 'disetujui' ? 'Disetujui' :
+            status === 'ditolak' ? 'Ditolak' :
+            status;
+
+        const fields = [
+            ['Nama Mahasiswa', mahasiswa.nama_mahasiswa],
+            ['NIM', mahasiswa.nim],
+            ['Program Studi', mahasiswa.program_studi],
+            ['Angkatan', mahasiswa.angkatan],
+            ['Semester', mahasiswa.semester],
+            ['Dosen Pembimbing Akademik', mahasiswa.dosen_pa],
+            ['Semester Akademik KRS', ringkasan.semester_akademik]
+        ];
+
+        info.innerHTML = fields.map(([label, value]) => `
+            <div class="info-item">
+                <span>${escapeHTML(label)}</span>
+                <strong>${escapeHTML(value || '-')}</strong>
+            </div>
+        `).join('');
+
+        await loadJadwalData();
+
+    } catch (error) {
+        console.error('Dashboard mahasiswa:', error);
+
+        info.innerHTML = `
+            <p>Gagal memuat informasi akademik.</p>
+        `;
+    }
+}
+
+// ===================================
+// AMBIL RIWAYAT KRS
+// ===================================
+
+async function loadRiwayatData() {
+    const response = await fetch('/api/krs/saya');
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Gagal mengambil riwayat KRS.');
+    }
+
+    daftarRiwayat = result.data || [];
+    return daftarRiwayat;
+}
+
+// ===================================
+// MENGAMBIL MATA KULIAH YANG SUDAH DISETUJUI
+// ===================================
+
+async function loadMataKuliahSudahDiambil() {
+    const response = await fetch('/api/krs/sudah-diambil');
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            result.message || 'Gagal mengambil mata kuliah yang sudah diambil.'
+        );
+    }
+
+    matkulSudahDiambil = (result.data || []).map(String);
+}
+
+// ===================================
+// MENGAMBIL DAFTAR MATA KULIAH
+// ===================================
+
+async function loadMataKuliah() {
+    const container = document.getElementById('daftarMataKuliah');
+
+    container.innerHTML = 'Memuat mata kuliah...';
+
+    try {
+        const [response] = await Promise.all([
+            fetch('/api/mata-kuliah'),
+            loadMataKuliahSudahDiambil()
+        ]);
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || 'Gagal mengambil mata kuliah.'
+            );
+        }
+
+        daftarMatkul = Array.isArray(result)
+            ? result
+            : (result.data || []);
+
+        // Reset pilihan saat membuka pengisian
+        matkulDipilih = [];
+
+        tampilkanMataKuliah();
+        hitungSKS();
+
+    } catch (error) {
+        console.error(error);
+
+        container.innerHTML = `
+            <p class="empty">${escapeHTML(error.message)}</p>
+        `;
+    }
+}
+
+// ===================================
+// MENAMPILKAN MATA KULIAH
+// ===================================
+
+function tampilkanMataKuliah() {
+    const container = document.getElementById('daftarMataKuliah');
+
+    if (daftarMatkul.length === 0) {
+        container.innerHTML = `
+            <p class="empty">Belum ada mata kuliah tersedia.</p>
+        `;
+        return;
+    }
+
+    container.innerHTML = daftarMatkul.map(matkul => {
+        const sudahDiambil = matkulSudahDiambil.includes(
+            String(matkul.id)
+        );
+
+        const dipilih = matkulDipilih.some(
+            m => String(m.id) === String(matkul.id)
+        );
+
+        return `
+            <label class="matkul-item ${sudahDiambil ? 'sudah-diambil' : ''}">
+                <div>
+                    <strong>
+                        ${escapeHTML(matkul.kode_mk)}
+                        - ${escapeHTML(matkul.nama_mk)}
+                    </strong>
+
+                    <p>
+                        ${Number(matkul.sks)} SKS |
+                        Semester ${escapeHTML(matkul.semester)}
+                    </p>
+
+                    ${
+                        sudahDiambil
+                        ? '<div class="label-sudah-diambil">✓ Sudah Diambil dan Disetujui</div>'
+                        : ''
+                    }
+                </div>
+
+                <input
+                    type="checkbox"
+                    value="${escapeHTML(matkul.id)}"
+                    ${dipilih ? 'checked' : ''}
+                    ${sudahDiambil ? 'disabled' : ''}
+                    onchange="pilihMatkul('${matkul.id}')"
+                >
+            </label>
+        `;
+    }).join('');
+}
+
+// ===================================
+// MEMILIH MATA KULIAH
+// ===================================
+
+function pilihMatkul(id) {
+    const matkul = daftarMatkul.find(
+        m => String(m.id) === String(id)
+    );
+
+    if (!matkul) return;
+
+    if (matkulSudahDiambil.includes(String(id))) {
+        alert('Mata kuliah ini sudah pernah disetujui dan tidak dapat diambil ulang.');
+        return;
+    }
+
+    const sudahDipilih = matkulDipilih.some(
+        m => String(m.id) === String(id)
+    );
+
+    if (sudahDipilih) {
+        matkulDipilih = matkulDipilih.filter(
+            m => String(m.id) !== String(id)
+        );
+    } else {
+        const totalSaatIni = hitungTotalSKS();
+
+        if (totalSaatIni + Number(matkul.sks) > BATAS_SKS) {
+            alert('Maksimal pengambilan KRS adalah 24 SKS.');
+            tampilkanMataKuliah();
+            return;
+        }
+
+        matkulDipilih.push(matkul);
+    }
+
+    hitungSKS();
+    tampilkanMataKuliah();
+}
+
+// ===================================
+// HITUNG SKS
+// ===================================
+
+function hitungTotalSKS() {
+    return matkulDipilih.reduce(
+        (total, matkul) => total + Number(matkul.sks),
+        0
+    );
+}
+
+function hitungSKS() {
+    const total = hitungTotalSKS();
+
+    document.getElementById('jumlahMK').textContent =
+        matkulDipilih.length;
+
+    document.getElementById('totalSKS').textContent = total;
+
+    const informasi = document.getElementById('informasiSKS');
+
+    informasi.textContent =
+        `Total SKS dipilih: ${total} / ${BATAS_SKS} SKS`;
+
+    informasi.classList.toggle(
+        'melebihi',
+        total > BATAS_SKS
+    );
+}
+
+// ===================================
+// JADWAL KULIAH
+// HANYA KRS DISETUJUI
+// ===================================
+
+async function loadJadwalData() {
+    await loadRiwayatData();
+
+    const krsDisetujui = daftarRiwayat.filter(
+        krs => krs.status === 'disetujui'
+    );
+
+    const semuaMatkul = [];
+
+    krsDisetujui.forEach(krs => {
+        (krs.detail_krs || []).forEach(detail => {
+            if (detail.mata_kuliah) {
+                semuaMatkul.push(detail.mata_kuliah);
+            }
+        });
+    });
+
+    // Hindari mata kuliah ganda
+    matkulTersimpan = [
+        ...new Map(
+            semuaMatkul.map(m => [String(m.id), m])
+        ).values()
+    ];
+
+    return matkulTersimpan;
+}
+
+async function tampilkanJadwal() {
+    const tabel = document.getElementById('jadwalTable');
+
+    tabel.innerHTML = `
+        <tr>
+            <td colspan="5" class="empty">Memuat jadwal kuliah...</td>
+        </tr>
+    `;
+
+    try {
+        const data = await loadJadwalData();
+
+        if (data.length === 0) {
+            tabel.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty">
+                        Jadwal belum tersedia. KRS kamu belum disetujui oleh Dosen PA.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tabel.innerHTML = data.map((matkul, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(matkul.kode_mk)}</td>
+                <td>${escapeHTML(matkul.nama_mk)}</td>
+                <td>${Number(matkul.sks)}</td>
+                <td>${escapeHTML(matkul.semester)}</td>
+            </tr>
+        `).join('');
+
+    } catch (error) {
+        console.error('Gagal mengambil jadwal:', error);
+
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    Gagal mengambil jadwal kuliah.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ===================================
+// MENYIMPAN KRS
+// ===================================
+
+async function simpanKRS() {
+    if (matkulDipilih.length === 0) {
+        alert('Pilih minimal satu mata kuliah terlebih dahulu.');
+        return;
+    }
+
+    const totalSKS = hitungTotalSKS();
+
+    if (totalSKS > BATAS_SKS) {
+        alert('Total SKS tidak boleh lebih dari 24.');
+        return;
+    }
+
+    const tombol = document.getElementById('btnSimpanKRS');
+
+    tombol.disabled = true;
+    tombol.textContent = 'Mengajukan...';
+
+    try {
+        const response = await fetch('/api/krs', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                semester_akademik:
+                    document.getElementById('semesterAkademik').value,
+                mata_kuliah: matkulDipilih.map(m => m.id)
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Gagal mengajukan KRS.'
+            );
+        }
+
+        alert('KRS berhasil diajukan. Silakan tunggu persetujuan Dosen PA.');
+
+        matkulDipilih = [];
+
+        await loadDashboardMahasiswa();
+        await loadRiwayat();
+        await loadMataKuliah();
+
+    } catch (error) {
+        console.error('Error menyimpan KRS:', error);
+        alert(error.message);
+
+    } finally {
+        tombol.disabled = false;
+        tombol.textContent = 'Ajukan KRS';
+    }
+}
+
+// ===================================
+// RIWAYAT KRS
+// ===================================
+
+async function loadRiwayat() {
+    const tabel = document.getElementById('riwayatTable');
+
+    tabel.innerHTML = `
+        <tr>
+            <td colspan="4" class="empty">Memuat riwayat KRS...</td>
+        </tr>
+    `;
+
+    try {
+        await loadRiwayatData();
+
+        if (daftarRiwayat.length === 0) {
+            tabel.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty">
+                        Belum ada riwayat KRS.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tabel.innerHTML = daftarRiwayat.map((krs, index) => {
+            const statusText = {
+                draft: 'Draft',
+                diajukan: 'Menunggu Persetujuan',
+                disetujui: 'Disetujui',
+                ditolak: 'Ditolak'
+            };
+
+            return `
+                <tr>
+                    <td>${index + 1}</td>
+
+                    <td>
+                        ${escapeHTML(krs.semester_akademik)}
+                    </td>
+
+                    <td>
+                        ${
+                            krs.tanggal_pengisian
+                            ? new Date(krs.tanggal_pengisian)
+                                .toLocaleDateString('id-ID')
+                            : '-'
+                        }
+                    </td>
+
+                    <td>
+                        <span class="status ${escapeHTML(krs.status)}">
+                            ${escapeHTML(statusText[krs.status] || krs.status)}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+    } catch (error) {
+        console.error('Error mengambil riwayat:', error);
+
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    Gagal mengambil riwayat KRS.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ===================================
+// EVENT BUTTON
+// ===================================
+
+document.getElementById('btnSimpanKRS')
+    .addEventListener('click', simpanKRS);
+
+document.getElementById('btnLogout')
+    .addEventListener('click', logout);
+
+// ===================================
+// LOGOUT
+// ===================================
+
+async function logout() {
+    if (!confirm('Apakah kamu yakin ingin keluar?')) {
+        return;
+    }
+
+    try {
+        await fetch('/api/auth/logout', {
+            method: 'POST'
+        });
+
+        window.location.href = '/';
+
+    } catch (error) {
+        console.error('Gagal logout:', error);
+        alert('Terjadi kesalahan saat keluar.');
+    }
+}
+
+// ===================================
+// JALANKAN SAAT HALAMAN DIBUKA
+// ===================================
+
+loadDashboardMahasiswa();
+
+</script>
+
+</body>
+</html>

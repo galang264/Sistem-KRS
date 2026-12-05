@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Dosen | UCN Academic</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        :root {
+            --navy: #101D35;
+            --blue: #2856A3;
+            --gold: #C6A15B;
+            --background: #F4F6FA;
+            --white: #FFFFFF;
+            --text: #263247;
+            --muted: #758196;
+            --border: #E2E7EF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            background: var(--navy);
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 11px;
+            flex-shrink: 0;
+        }
+
+        .brand h2 {
+            font-size: 16px;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .brand p {
+            color: #C1CAD8;
+            font-size: 9px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            color: var(--gold);
+            font-size: 11px;
+            margin: 22px 12px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu button {
+            display: block;
+            width: 100%;
+            color: #D8E0EC;
+            background: transparent;
+            border: none;
+            text-align: left;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .menu button:hover,
+        .menu button.active {
+            background: var(--blue);
+            color: white;
+            border-left: 3px solid var(--gold);
+        }
+
+        .logout {
+            margin-top: 35px;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #B83B45;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #922D36;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .profile {
+            background: white;
+            padding: 13px 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000008;
+            white-space: nowrap;
+            color: var(--navy);
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(120deg, var(--navy), var(--blue));
+            padding: 28px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 8px 22px rgba(16,29,53,.12);
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: #E1E8F3;
+            line-height: 1.6;
+        }
+
+        /* STATISTICS */
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 18px;
+            color: var(--navy);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: var(--blue);
+        }
+
+        /* CONTENT */
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px #00000008;
+            margin-bottom: 25px;
+        }
+
+        .content-heading {
+            margin-bottom: 20px;
+        }
+
+        .content-heading h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+
+        .content-heading p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .quick-menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .quick-menu button {
+            background: #F4F6FA;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            color: var(--navy);
+            text-align: left;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .quick-menu button:hover {
+            background: #E8EEF9;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .quick-menu span {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        /* TABLE */
+
+        .table-toolbar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .table-toolbar input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .table-toolbar input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(40,86,163,.1);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #EDF0F5;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        tbody tr:hover {
+            background: #F0F3F9;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-menunggu {
+            background: #FFF2D5;
+            color: #966A14;
+        }
+
+        .status-disetujui {
+            background: #DDF5E5;
+            color: #21834A;
+        }
+
+        .status-ditolak {
+            background: #FCE1E1;
+            color: #B83B45;
+        }
+
+        .btn-approve,
+        .btn-reject {
+            border: none;
+            padding: 8px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            margin: 2px;
+        }
+
+        .btn-approve {
+            background: #21834A;
+        }
+
+        .btn-reject {
+            background: #B83B45;
+        }
+
+        .btn-approve:hover {
+            background: #176A3A;
+        }
+
+        .btn-reject:hover {
+            background: #922D36;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 8px;
+            }
+
+            .brand h2,
+            .brand p,
+            .menu-title,
+            .menu-text {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .menu button {
+                text-align: center;
+                font-size: 20px;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats,
+            .quick-menu {
+                grid-template-columns: 1fr;
+            }
+
+            .table-toolbar {
+                flex-direction: column;
+            }
+
+            .profile {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="/images/logo-ucn.png"
+                 alt="Logo UCN"
+                 class="brand-icon">
+
+            <div>
+                <h2>UCN ACADEMIC</h2>
+                <p>UNIVERSITAS CAKRAWALA<br>NUSANTARA</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU UTAMA</div>
+
+        <nav class="menu">
+            <button type="button" class="active" data-page="dashboard">
+                📊 <span class="menu-text">Dashboard</span>
+            </button>
+
+            <button type="button" data-page="mahasiswa">
+                🎓 <span class="menu-text">Data Mahasiswa</span>
+            </button>
+
+            <button type="button" data-page="krs">
+                📝 <span class="menu-text">Validasi KRS</span>
+            </button>
+
+            <button type="button" data-page="jadwal">
+                📅 <span class="menu-text">Jadwal Mengajar</span>
+            </button>
+        </nav>
+
+        <div class="menu-title">LAINNYA</div>
+
+        <button class="logout" id="btnLogout">
+            Keluar
+        </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageDescription">
+                    Ringkasan aktivitas akademik dosen
+                </p>
+            </div>
+
+            <div class="profile">
+                👤 <span id="namaDosen">Dosen</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page-content">
+
+            <section class="welcome">
+                <h2>Selamat Datang, <span id="sapaanDosen">Dosen</span>! 👋</h2>
+                <p>
+                    Selamat datang di Dashboard Dosen UCN Academic.
+                    Kelola mahasiswa bimbingan, validasi KRS,
+                    dan pantau jadwal mengajar melalui halaman ini.
+                </p>
+            </section>
+
+            <h2 class="section-title">Statistik Akademik</h2>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <p>Mahasiswa Bimbingan</p>
+                    <h3 id="totalMahasiswa">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <p>KRS Menunggu Validasi</p>
+                    <h3 id="totalMenunggu">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <p>KRS Disetujui</p>
+                    <h3 id="totalDisetujui">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <p>Jadwal Mengajar</p>
+                    <h3 id="totalJadwal">-</h3>
+                </div>
+
+            </section>
+
+            <section class="content-card">
+                <div class="content-heading">
+                    <h2>Akses Cepat</h2>
+                    <p>Pilih menu untuk mengelola aktivitas akademik.</p>
+                </div>
+
+                <div class="quick-menu">
+                    <button type="button" data-page="mahasiswa">
+                        <span>🎓</span>
+                        Data Mahasiswa Bimbingan
+                    </button>
+
+                    <button type="button" data-page="krs">
+                        <span>📝</span>
+                        Validasi KRS Mahasiswa
+                    </button>
+
+                    <button type="button" data-page="jadwal">
+                        <span>📅</span>
+                        Jadwal Mengajar
+                    </button>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- DATA MAHASISWA -->
+        <section id="page-mahasiswa" class="page-content" hidden>
+
+            <section class="welcome">
+                <h2>Data Mahasiswa Bimbingan 🎓</h2>
+                <p>
+                    Lihat informasi mahasiswa yang menjadi tanggung
+                    jawab dosen pembimbing akademik.
+                </p>
+            </section>
+
+            <section class="content-card">
+                <div class="content-heading">
+                    <h2>Daftar Mahasiswa Bimbingan</h2>
+                    <p>Informasi mahasiswa yang dibimbing.</p>
+                </div>
+
+                <div class="table-toolbar">
+                    <input type="text" id="searchMahasiswa"
+                           placeholder="Cari NIM atau nama mahasiswa...">
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>Program Studi</th>
+                                <th>Angkatan</th>
+                                <th>Semester</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="mahasiswaTable">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Memuat data mahasiswa...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- VALIDASI KRS -->
+        <section id="page-krs" class="page-content" hidden>
+
+            <section class="welcome">
+                <h2>Validasi KRS Mahasiswa 📝</h2>
+                <p>
+                    Periksa pengajuan KRS mahasiswa dan berikan
+                    persetujuan atau penolakan sesuai hasil pemeriksaan.
+                </p>
+            </section>
+
+            <section class="content-card">
+                <div class="content-heading">
+                    <h2>Daftar Pengajuan KRS</h2>
+                    <p>KRS yang perlu diperiksa oleh dosen pembimbing.</p>
+                </div>
+
+                <div class="table-toolbar">
+                    <input type="text" id="searchKRS"
+                           placeholder="Cari NIM atau nama mahasiswa...">
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>Semester Akademik</th>
+                                <th>Total SKS</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="krsTable">
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Memuat pengajuan KRS...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- JADWAL MENGAJAR -->
+        <section id="page-jadwal" class="page-content" hidden>
+
+            <section class="welcome">
+                <h2>Jadwal Mengajar 📅</h2>
+                <p>
+                    Lihat daftar mata kuliah yang diampu
+                    oleh dosen pada semester berjalan.
+                </p>
+            </section>
+
+            <section class="content-card">
+                <div class="content-heading">
+                    <h2>Daftar Jadwal Mengajar</h2>
+                    <p>Informasi mata kuliah yang diampu.</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode MK</th>
+                                <th>Nama Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Semester</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="jadwalTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Data jadwal mengajar belum dihubungkan.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+
+// =====================================
+// HELPER
+// =====================================
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+// =====================================
+// NAVIGASI SIDEBAR
+// =====================================
+
+const menuButtons = document.querySelectorAll('[data-page]');
+const pages = document.querySelectorAll('.page-content');
+
+const pageInfo = {
+    dashboard: {
+        title: 'Dashboard',
+        description: 'Ringkasan aktivitas akademik dosen'
+    },
+    mahasiswa: {
+        title: 'Data Mahasiswa',
+        description: 'Informasi mahasiswa bimbingan'
+    },
+    krs: {
+        title: 'Validasi KRS',
+        description: 'Pemeriksaan pengajuan KRS mahasiswa'
+    },
+    jadwal: {
+        title: 'Jadwal Mengajar',
+        description: 'Daftar mata kuliah yang diampu'
+    }
+};
+
+menuButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const target = button.dataset.page;
+
+        pages.forEach(page => {
+            page.hidden = page.id !== `page-${target}`;
+        });
+
+        document.querySelectorAll('.menu button').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        document.querySelectorAll(
+            `.menu button[data-page="${target}"]`
+        ).forEach(item => {
+            item.classList.add('active');
+        });
+
+        document.getElementById('pageTitle').textContent =
+            pageInfo[target].title;
+
+        document.getElementById('pageDescription').textContent =
+            pageInfo[target].description;
+    });
+});
+
+// =====================================
+// PROFIL DOSEN
+// =====================================
+
+async function loadProfilDosen() {
+    try {
+        const response = await fetch('/api/auth/me');
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            window.location.href = '/';
+            return;
+        }
+
+        if (result.user.role !== 'dosen') {
+            window.location.href = '/';
+            return;
+        }
+
+        const nama = result.user.nama || 'Dosen';
+
+        document.getElementById('namaDosen').textContent = nama;
+        document.getElementById('sapaanDosen').textContent = nama;
+
+    } catch (error) {
+        console.error('Gagal mengambil profil:', error);
+    }
+}
+
+// =====================================
+// DATA MAHASISWA BIMBINGAN
+// =====================================
+
+let daftarMahasiswa = [];
+
+async function loadMahasiswaBimbingan() {
+    const tbody = document.getElementById('mahasiswaTable');
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty-message">
+                Memuat data mahasiswa...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch('/api/dosen/bimbingan');
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Gagal mengambil data mahasiswa.');
+        }
+
+        daftarMahasiswa = result.data || [];
+
+        tampilkanMahasiswa(daftarMahasiswa);
+
+        document.getElementById('totalMahasiswa').textContent =
+            daftarMahasiswa.length;
+
+    } catch (error) {
+        console.error('Error mahasiswa:', error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function tampilkanMahasiswa(data) {
+    const tbody = document.getElementById('mahasiswaTable');
+
+    if (!data.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    Belum ada mahasiswa bimbingan.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = data.map((m, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(m.nim)}</td>
+            <td>${escapeHTML(m.nama_mahasiswa)}</td>
+            <td>${escapeHTML(m.program_studi || '-')}</td>
+            <td>${escapeHTML(m.angkatan || '-')}</td>
+            <td>${escapeHTML(m.semester || '-')}</td>
+        </tr>
+    `).join('');
+}
+
+document.getElementById('searchMahasiswa')
+    .addEventListener('input', function () {
+        const keyword = this.value.toLowerCase();
+
+        const hasil = daftarMahasiswa.filter(m =>
+            String(m.nim || '').toLowerCase().includes(keyword) ||
+            String(m.nama_mahasiswa || '').toLowerCase().includes(keyword) ||
+            String(m.program_studi || '').toLowerCase().includes(keyword)
+        );
+
+        tampilkanMahasiswa(hasil);
+    });
+
+// =====================================
+// DATA VALIDASI KRS DOSEN
+// =====================================
+
+let daftarKRS = [];
+
+async function loadKRSdosen() {
+    const tbody = document.getElementById('krsTable');
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7" class="empty-message">
+                Memuat pengajuan KRS...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch('/api/krs/dosen');
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Gagal mengambil data KRS.');
+        }
+
+        daftarKRS = result.data || [];
+
+        tampilkanKRS(daftarKRS);
+
+        document.getElementById('totalMenunggu').textContent =
+            daftarKRS.filter(k => k.status === 'diajukan').length;
+
+        document.getElementById('totalDisetujui').textContent =
+            daftarKRS.filter(k => k.status === 'disetujui').length;
+
+    } catch (error) {
+        console.error('Error mengambil KRS:', error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-message">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// =====================================
+// MENAMPILKAN DATA KRS
+// =====================================
+
+function tampilkanKRS(data) {
+    const tbody = document.getElementById('krsTable');
+
+    if (!data.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-message">
+                    Belum ada pengajuan KRS dari mahasiswa bimbingan.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = data.map((krs, index) => {
+        const mahasiswa = Array.isArray(krs.mahasiswa)
+            ? krs.mahasiswa[0]
+            : krs.mahasiswa;
+
+        let statusClass = 'status-menunggu';
+        let statusText = 'Menunggu Validasi';
+
+        if (krs.status === 'disetujui') {
+            statusClass = 'status-disetujui';
+            statusText = 'Disetujui';
+        } else if (krs.status === 'ditolak') {
+            statusClass = 'status-ditolak';
+            statusText = 'Ditolak';
+        }
+
+        const aksi = krs.status === 'diajukan'
+            ? `
+                <button class="btn-approve"
+                    onclick="validasiKRS(${Number(krs.id)}, 'disetujui')">
+                    Setujui
+                </button>
+
+                <button class="btn-reject"
+                    onclick="validasiKRS(${Number(krs.id)}, 'ditolak')">
+                    Tolak
+                </button>
+            `
+            : '-';
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(mahasiswa?.nim || '-')}</td>
+                <td>${escapeHTML(mahasiswa?.nama_mahasiswa || '-')}</td>
+                <td>${escapeHTML(krs.semester_akademik || '-')}</td>
+                <td>${Number(krs.total_sks || 0)} SKS</td>
+                <td>
+                    <span class="status ${statusClass}">
+                        ${statusText}
+                    </span>
+                </td>
+                <td>${aksi}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// =====================================
+// PENCARIAN KRS
+// =====================================
+
+document.getElementById('searchKRS')
+    .addEventListener('input', function () {
+        const keyword = this.value.toLowerCase();
+
+        const hasil = daftarKRS.filter(krs => {
+            const mahasiswa = Array.isArray(krs.mahasiswa)
+                ? krs.mahasiswa[0]
+                : krs.mahasiswa;
+
+            return (
+                String(mahasiswa?.nim || '').toLowerCase().includes(keyword) ||
+                String(mahasiswa?.nama_mahasiswa || '').toLowerCase().includes(keyword)
+            );
+        });
+
+        tampilkanKRS(hasil);
+    });
+
+// =====================================
+// PROSES VALIDASI KRS
+// =====================================
+
+async function validasiKRS(id, status) {
+    const tindakan = status === 'disetujui'
+        ? 'menyetujui'
+        : 'menolak';
+
+    if (!confirm(`Apakah kamu yakin ingin ${tindakan} KRS ini?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/krs/${id}/validasi`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ status })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Validasi KRS gagal.');
+        }
+
+        alert(result.message);
+
+        await loadKRSdosen();
+
+    } catch (error) {
+        console.error(error);
+        alert(error.message);
+    }
+}
+
+// =====================================
+// LOGOUT
+// =====================================
+
+document.getElementById('btnLogout')
+    .addEventListener('click', async () => {
+
+        if (!confirm('Apakah kamu yakin ingin keluar?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/auth/logout', {
+                method: 'POST'
+            });
+
+            if (!response.ok) {
+                throw new Error('Gagal logout.');
+            }
+
+            window.location.href = '/';
+
+        } catch (error) {
+            console.error(error);
+            alert('Gagal logout. Silakan coba lagi.');
+        }
+    });
+
+// =====================================
+// MULAI DASHBOARD
+// =====================================
+
+async function initDashboard() {
+    await loadProfilDosen();
+
+    await Promise.all([
+        loadMahasiswaBimbingan(),
+        loadKRSdosen()
+    ]);
+}
+
+initDashboard();
+
+</script>
+
+</body>
+</html>
